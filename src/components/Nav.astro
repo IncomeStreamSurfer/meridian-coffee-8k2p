@@ -1,0 +1,12 @@
+---
+const { variant = 'light' } = Astro.props as { variant?: 'light' | 'dark' };
+const isDark = variant === 'dark';
+---
+<nav class:list={["w-full px-6 md:px-12 py-6 flex items-center justify-between", isDark ? 'text-[color:var(--color-paper)]' : 'text-[color:var(--color-ink)]']}>
+  <a href="/" class="serif text-2xl tracking-tight">Meridian</a>
+  <div class="flex items-center gap-6 text-xs uppercase tracking-[0.2em]">
+    <a href="#story" class="hover:opacity-70 transition">Story</a>
+    <a href="#craft" class="hover:opacity-70 transition">Craft</a>
+    <a href="#signup" class="hover:opacity-70 transition">Join</a>
+  </div>
+</nav>

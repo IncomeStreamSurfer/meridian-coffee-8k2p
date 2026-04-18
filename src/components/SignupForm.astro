@@ -1,0 +1,73 @@
+---
+const { variant = 'dark' } = Astro.props as { variant?: 'light' | 'dark' };
+const isDark = variant === 'dark';
+---
+<form
+  id="signup-form"
+  class:list={["w-full max-w-xl mx-auto", isDark ? 'text-[color:var(--color-paper)]' : 'text-[color:var(--color-ink)]']}
+  data-variant={variant}
+>
+  <div class:list={[
+    "flex flex-col sm:flex-row items-stretch gap-3 border-b pb-2",
+    isDark ? 'border-[color:var(--color-paper)]/40' : 'border-[color:var(--color-ink)]/30'
+  ]}>
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="your@email.com"
+      class:list={[
+        "flex-1 bg-transparent outline-none px-1 py-3 text-base placeholder:opacity-50",
+        isDark ? 'text-[color:var(--color-paper)]' : 'text-[color:var(--color-ink)]'
+      ]}
+    />
+    <button
+      type="submit"
+      class:list={[
+        "px-6 py-3 text-xs uppercase tracking-[0.25em] transition disabled:opacity-40",
+        isDark
+          ? 'bg-[color:var(--color-paper)] text-[color:var(--color-ink)] hover:bg-[color:var(--color-copper)] hover:text-[color:var(--color-paper)]'
+          : 'bg-[color:var(--color-ink)] text-[color:var(--color-paper)] hover:bg-[color:var(--color-copper)]'
+      ]}
+    >
+      Get early access
+    </button>
+  </div>
+  <p id="signup-msg" class="mt-3 text-xs uppercase tracking-[0.2em] opacity-70 min-h-[1em]"></p>
+</form>
+
+<script>
+  const form = document.getElementById('signup-form') as HTMLFormElement | null;
+  const msg = document.getElementById('signup-msg') as HTMLElement | null;
+  if (form && msg) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+      if (!emailInput) return;
+      const email = emailInput.value.trim();
+      if (!email) return;
+      if (btn) btn.disabled = true;
+      msg.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          msg.textContent = 'You are on the list. Watch your inbox.';
+          form.reset();
+        } else {
+          msg.textContent = data?.error ?? 'Something went wrong. Try again.';
+        }
+      } catch {
+        msg.textContent = 'Network error. Try again.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+</script>

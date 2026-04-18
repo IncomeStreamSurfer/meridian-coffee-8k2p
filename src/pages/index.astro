@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base>
+  <!-- HERO: light editorial -->
+  <section class="relative min-h-[92vh] overflow-hidden grain">
+    <Nav variant="light" />
+
+    <div class="px-6 md:px-12 pt-16 md:pt-24 pb-32 max-w-6xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.3em] opacity-60 mb-10">Est. 2025 · Launching soon</p>
+
+      <h1 class="serif text-6xl sm:text-7xl md:text-9xl leading-[0.95] tracking-tight">
+        Coffee,<br/>
+        <em class="italic text-[color:var(--color-copper)]">brewed to the</em><br/>
+        horizon.
+      </h1>
+
+      <div class="mt-16 grid md:grid-cols-2 gap-12 items-end">
+        <p class="serif text-xl md:text-2xl leading-relaxed max-w-lg opacity-80">
+          Meridian is a new specialty coffee label. We find single-lot beans from growers we
+          know by name, roast in small batches, and send them to you at their brightest.
+        </p>
+        <div class="text-xs uppercase tracking-[0.25em] opacity-60 space-y-2 md:text-right">
+          <p>Single-origin</p>
+          <p>Small-batch roast</p>
+          <p>Direct trade</p>
+        </div>
+      </div>
+
+      <div class="mt-20 flex items-center gap-4 text-xs uppercase tracking-[0.3em] opacity-50">
+        <span class="w-12 h-px bg-current"></span>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY: dark editorial -->
+  <section id="story" class="dark-section relative overflow-hidden grain">
+    <div class="px-6 md:px-12 py-24 md:py-32 max-w-6xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.3em] opacity-50 mb-12">Chapter One — The Story</p>
+
+      <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+        <div class="md:col-span-5">
+          <h2 class="serif text-4xl md:text-6xl leading-[1.05] tracking-tight">
+            We started where the light changes.
+          </h2>
+        </div>
+        <div class="md:col-span-7 space-y-6 text-base md:text-lg leading-relaxed opacity-80">
+          <p>
+            A meridian is the line the sun crosses at its highest point of the day. We named the
+            brand for that moment — when the horizon is clean, the day is still, and the cup in
+            your hand tastes the way it was meant to.
+          </p>
+          <p>
+            Our roasters trained in Oslo and São Paulo. Our green buyer has spent a decade walking
+            washing stations in Yirgacheffe, Huila, and Nariño. We built Meridian so the best
+            beans we've ever tasted could reach your kitchen while they're still at peak.
+          </p>
+          <p>
+            No flavor-of-the-month chase. No hidden sourcing. Just a small catalog of coffees we'd
+            pour for our closest friends, in roast profiles that let each one speak for itself.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT: light editorial, three pillars -->
+  <section id="craft" class="relative overflow-hidden">
+    <div class="px-6 md:px-12 py-24 md:py-32 max-w-6xl mx-auto">
+      <p class="text-xs uppercase tracking-[0.3em] opacity-60 mb-12">Chapter Two — The Craft</p>
+
+      <div class="grid md:grid-cols-3 gap-12 md:gap-16">
+        <div>
+          <p class="serif text-7xl text-[color:var(--color-copper)] leading-none mb-6">01</p>
+          <h3 class="serif text-2xl mb-3">Sourced by hand</h3>
+          <p class="leading-relaxed opacity-75">
+            Every lot is cupped before we commit. We pay above Fair Trade on every kilo — the
+            growers' names are on the bag.
+          </p>
+        </div>
+        <div>
+          <p class="serif text-7xl text-[color:var(--color-copper)] leading-none mb-6">02</p>
+          <h3 class="serif text-2xl mb-3">Roasted to the bean</h3>
+          <p class="leading-relaxed opacity-75">
+            Each coffee gets its own profile, dialed by palate over days. We roast twice a week so
+            what you receive is never more than six days out of the drum.
+          </p>
+        </div>
+        <div>
+          <p class="serif text-7xl text-[color:var(--color-copper)] leading-none mb-6">03</p>
+          <h3 class="serif text-2xl mb-3">Shipped with care</h3>
+          <p class="leading-relaxed opacity-75">
+            Valved, nitrogen-flushed bags. Letterbox-friendly boxes. Carbon-neutral delivery across
+            the UK and EU from day one.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP: dark editorial hero -->
+  <section id="signup" class="dark-section relative overflow-hidden grain">
+    <div class="px-6 md:px-12 py-28 md:py-40 max-w-3xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.3em] opacity-50 mb-10">Chapter Three — The Invite</p>
+
+      <h2 class="serif text-5xl md:text-7xl leading-[1.02] tracking-tight">
+        Be first<br/>
+        <em class="italic text-[color:var(--color-copper)]">to the pour.</em>
+      </h2>
+
+      <p class="mt-8 md:mt-10 text-base md:text-lg opacity-75 max-w-lg mx-auto leading-relaxed">
+        Leave your email and we'll send you the launch date, a founding-member discount,
+        and a short series on how the coffees are chosen.
+      </p>
+
+      <div class="mt-12">
+        <SignupForm variant="dark" />
+      </div>
+
+      <p class="mt-10 text-[10px] uppercase tracking-[0.3em] opacity-40">
+        No spam. One message at launch, then only when a new lot drops.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-12 py-14 border-t border-[color:var(--color-ink)]/10 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="serif text-xl">Meridian</p>
+        <p class="text-xs uppercase tracking-[0.25em] opacity-50 mt-1">Specialty Coffee · Est. 2025</p>
+      </div>
+      <div class="text-xs uppercase tracking-[0.25em] opacity-50 space-y-1 md:text-right">
+        <p>hello@meridiancoffee.co</p>
+        <p>© 2025 Meridian Coffee Roasters</p>
+      </div>
+    </div>
+  </footer>
+</Base>
